@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yori Mendoza — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F5F2EC;
+      --ink: #1A1714;
+      --muted: #7A746C;
+      --accent: #C8502A;
+      --border: #D9D4CC;
+      --card-bg: #FDFBF8;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 4rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 88vh;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-text {
+      padding: 6rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .hero-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 1rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 38ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--ink);
+      transition: background 0.2s, color 0.2s;
+      align-self: flex-start;
+    }
+
+    .btn:hover { background: transparent; color: var(--ink); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      margin-left: 1rem;
+    }
+
+    .btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+    .hero-visual {
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-placeholder {
+      width: 260px;
+      height: 320px;
+      background: var(--border);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .avatar-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #E8E2D9 0%, #D0C8BC 100%);
+    }
+
+    /* simple SVG person silhouette via CSS */
+    .avatar-fig {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 2rem;
+      gap: 0.5rem;
+    }
+
+    .fig-head {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: #B8AFA4;
+    }
+
+    .fig-body {
+      width: 100px; height: 120px;
+      background: #B8AFA4;
+      border-radius: 50px 50px 0 0;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 5rem 4rem; }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.15;
+      margin-bottom: 3rem;
+    }
+
+    .divider {
+      width: 2.5rem;
+      height: 2px;
+      background: var(--accent);
+      margin: 1rem 0 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-body { color: var(--muted); }
+    .about-body p + p { margin-top: 1rem; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .skill-item {
+      border: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      background: var(--card-bg);
+    }
+
+    .skill-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-bar {
+      height: 2px;
+      background: var(--border);
+      position: relative;
+    }
+
+    .skill-fill {
+      position: absolute;
+      left: 0; top: 0; height: 100%;
+      background: var(--accent);
+    }
+
+    /* ── WORK ── */
+    .work { border-bottom: 1px solid var(--border); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover { border-color: var(--accent); }
+
+    .project-thumb {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-info { padding: 1.5rem; }
+
+    .project-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Yori Mendoza</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1 class="hero-title">A Front/Backend Developer</h1>
+      <p class="hero-desc">Hello! I am Yori Mendoza, a 2nd-year Bachelor of Science Information Technology student currently studying about the fundamentals, integrations, and interactive designs in programming.</p>
+      <div>
+        <a href="#work" class="btn">View Work</a>
+        <a href="https://github.com/yorimendoza" class="btn btn-outline">GitHub</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="images/pfp_github.jpg" alt="Yori Mendoza" style="width:260px; height:320px; object-fit:cover; border-radius: 10%;" />
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div>
+      <h2 class="section-title">About Me</h2>
+      <div class="about-body">
+        <p>I am a 2nd-Year Bachelor of Science Information Technology currently studying at Davao Del Norte State College, solely focusing on learning integrations and interactive designs.</p>
+        <p>I specialize in developing basic and intermediate interactive designs, also learning in database management, and as well as having basic knowledge in backend development.</p>
+        <p>I am still currently learning about the basics of coding, its fundamentals, and characteristics as an improvement to be brought throughout the years.</p>
+      </div>
+    </div>
+    <div>
+      <p class="section-label">Skills</p>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <p class="skill-name">HTML & CSS</p>
+          
+        </div>
+        <div class="skill-item">
+          <p class="skill-name">Java</p>
+          
+        </div>
+        <div class="skill-item">
+          <p class="skill-name">PHP</p>
+          
+        </div>
+        <div class="skill-item">
+          <p class="skill-name">JavaScript</p>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-thumb" style="background:#EDE8E0;">♂️</div>
+        <div class="project-info">
+          <p class="project-name">Gender Equality Reporting And Inclusion Monitoring System</p>
+          <p class="project-desc">This project aligned with our chosen SDG Gender Equality. Which focuses on achieving equal rights, eliminating discrimination, and also promoting inclusivity for all genders.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb" style="background:#E5E8ED;">🌊</div>
+        <div class="project-info">
+          <p class="project-name">Sustainable Blue Economy Network Portal</p>
+          <p class="project-desc">This website aims to establish a centralized and accessible platform for promoting sustainable blue economy businesses, networking stakeholders, disseminating information on best practices, and ultimately supporting many visions of a thriving and sustainable ocean-based economy.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <h5 style="text-align:center; padding: 2rem 0; color: var(--muted); font-size: 0.75rem;">Email: mendozayori123@gmail.com     |     Phone: 09484314372   Github:</h5>
+
+</body>
+</html>
